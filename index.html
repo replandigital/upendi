@@ -13,7 +13,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <link rel="preload" as="image" fetchpriority="high" media="(max-width: 640px)" href="https://images.unsplash.com/photo-1604506522146-316c8bedd874?auto=format&fit=crop&w=800&q=60">
 <link rel="preload" as="image" fetchpriority="high" media="(min-width: 641px)" href="https://images.unsplash.com/photo-1604506522146-316c8bedd874?auto=format&fit=crop&w=1600&q=75">
-<link rel="stylesheet" href="assets/css/style.css?v=20261223">
+<link rel="stylesheet" href="assets/css/style.css?v=20261223r">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -71,44 +71,19 @@
 </header>
 
 <main>
-<section class="hero" id="hero">
-  <div class="slide is-on" data-img="1604506522146-316c8bedd874">
-    <div class="wrap slide-in">
-      <span class="eyebrow">Global Logistics Solutions</span>
-      <h1>Moving<br>Business<br><em>Forward</em></h1>
-      <p>Reliable, efficient, and cost-effective logistics solutions connecting Egypt to the world.</p>
-      <div class="btns"><a href="#quote" class="btn btn-pri" data-quote>Get a Quote<svg class="ic"><use href="#i-arrow"/></svg></a><a href="#services" class="btn btn-ghost">Our Services</a></div>
-    </div>
+<section class="hero hx" id="hero" data-bg="1604506522146-316c8bedd874">
+  <div class="wrap hx-in">
+    <h1>Moving business forward</h1>
+    <p>Sea, air and land freight, customs and storage. One team in Alexandria connects your cargo to the world.</p>
+    <div class="btns"><a href="#quote" class="btn btn-pri" data-quote>Get a Quote<svg class="ic"><use href="#i-arrow"/></svg></a><a href="#services" class="btn btn-ghost">Our Services</a></div>
   </div>
-  <div class="slide" data-img="1769837496184-32831581c55a">
-    <div class="wrap slide-in">
-      <span class="eyebrow">Port to Door</span>
-      <h2 class="h1">Every Port.<br>Every Route.<br><em>One Partner</em></h2>
-      <p>From Alexandria, Port Said and Damietta to the rest of the world, we handle every step of the journey.</p>
-      <div class="btns"><a href="#quote" class="btn btn-pri" data-quote>Get a Quote<svg class="ic"><use href="#i-arrow"/></svg></a><a href="#process" class="btn btn-ghost">How It Works</a></div>
-    </div>
-  </div>
-  <div class="slide" data-img="1553413077-190dd305871c">
-    <div class="wrap slide-in">
-      <span class="eyebrow">Storage &amp; Distribution</span>
-      <h2 class="h1">Safe Storage.<br>Smart<br><em>Distribution</em></h2>
-      <p>Secure, bonded warehousing and inventory management built around your supply chain.</p>
-      <div class="btns"><a href="#quote" class="btn btn-pri" data-quote>Get a Quote<svg class="ic"><use href="#i-arrow"/></svg></a><a href="#services" class="btn btn-ghost">Our Services</a></div>
-    </div>
-  </div>
-  <aside class="hero-side"><b>More<br>Than Logistics</b><i></i><b>A Stronger<br>Tomorrow</b></aside>
-  <div class="wrap hero-foot">
-    <div class="dots" id="dots"></div>
-    <span class="hero-loc"><svg class="ic"><use href="#i-pin"/></svg>Alexandria Port, Egypt</span>
-  </div>
-</section>
-
-<section class="feats">
-  <div class="wrap feats-in">
-    <div class="feat"><svg class="ic"><use href="#i-truck"/></svg><div><b>On-Time Delivery</b><small>You can count on us</small></div></div>
-    <div class="feat"><svg class="ic"><use href="#i-shield"/></svg><div><b>Trusted Partner</b><small>Safety &amp; Security</small></div></div>
-    <div class="feat"><svg class="ic"><use href="#i-globe"/></svg><div><b>Global Network</b><small>Local Expertise</small></div></div>
-    <div class="feat"><svg class="ic"><use href="#i-headset"/></svg><div><b>24/7 Support</b><small>We're always here</small></div></div>
+  <div class="wrap hx-dock">
+    <form class="track" id="track" novalidate>
+      <label for="tNo">Track your shipment</label>
+      <div class="tr-in"><input id="tNo" placeholder="Shipment number, e.g. UPD-20458" autocomplete="off"><button class="btn btn-pri">Track<svg class="ic"><use href="#i-arrow"/></svg></button></div>
+      <p class="msg" id="tOut" role="status"></p>
+    </form>
+    <ol class="route" id="route" aria-label="Shipment route"><li class="on"><b>Picked up</b><small>Cairo</small></li><li class="on"><b>At port</b><small>Alexandria</small></li><li class="now"><b>At sea</b><small>Mediterranean</small></li><li><b>Delivered</b><small>Rotterdam</small></li></ol>
   </div>
 </section>
 
@@ -258,7 +233,7 @@
 </dialog>
 
 <button class="totop" id="totop" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
-<script src="assets/js/main.js?v=20261223"></script>
+<script src="assets/js/main.js?v=20261223r"></script>
 <script>document.querySelectorAll('#drawer,#kzCart,#kzMenu').forEach(d=>{const f=()=>{d.inert=d.getAttribute('aria-hidden')==='true'};f();new MutationObserver(f).observe(d,{attributes:true,attributeFilter:['aria-hidden']})});</script>
 </body>
 </html>

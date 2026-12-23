@@ -50,18 +50,14 @@ document.addEventListener('click', e => {
 $('[data-mclose]').onclick = () => modal.close();
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 
-/* hero slider */
-const slides = $$('.slide'); let cur = 0, timer;
-$('#dots').innerHTML = slides.map((_, i) => `<button aria-label="Slide ${i + 1}"></button>`).join('');
-const dots = $$('#dots button');
-const go = i => {
-  cur = (i + slides.length) % slides.length;
-  slides.forEach((s, k) => s.classList.toggle('is-on', k === cur));
-  dots.forEach((d, k) => d.classList.toggle('is-on', k === cur));
-  clearInterval(timer);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(cur + 1), 7000);
+/* shipment tracker (demo: shows a sample route) */
+$('#track').onsubmit = e => {
+  e.preventDefault(); const v = $('#tNo').value.trim().toUpperCase(), o = $('#tOut');
+  if (!/^[A-Z]{2,4}-?\d{4,8}$/.test(v)) return say(o, 0, 'Enter a number like UPD-20458.');
+  const at = [...v].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
+  $$('#route li').forEach((li, i) => { li.className = i < at ? 'on' : i === at ? 'now' : ''; });
+  say(o, 1, `${v}: ${$$('#route li b')[at].textContent}. Sample data for this demo.`);
 };
-dots.forEach((d, i) => d.onclick = () => go(i)); go(0);
 
 /* counters */
 const cObs = new IntersectionObserver(es => es.forEach(en => {
