@@ -289,3 +289,6 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue)!impor
 @media (max-width:880px){.svc-grid{grid-template-columns:1fr 1fr}.proj-grid{grid-template-columns:1fr 1fr}.prj:first-child,.prj:last-child{grid-row:auto;grid-column:span 2}.prj:first-child .prj-img{height:auto}.prj:first-child img,.prj:last-child img{aspect-ratio:16/9}}
 @media (max-width:560px){.hd{margin-bottom:-82px}.hd-in{height:68px;padding-inline:16px}.hx{min-height:0}.hx-in{padding-top:128px}.hx p{font-size:16px}.track,.route{padding:18px 16px}.tr-in .btn{padding:0 16px}.route b{font-size:12.5px}.route small{font-size:11.5px}.svc-grid,.proj-grid{grid-template-columns:1fr}.prj:first-child,.prj:last-child{grid-column:auto}}
 html,body{overflow-x:clip}
+
+/* phones: the ship stays in view between the text and the tracker */
+@media (max-width:560px){.hx{min-height:900px;background-position:center,9% center}.hx h1{font-size:clamp(54px,14.4vw,70px)}.hx p{margin:18px auto 22px}}
