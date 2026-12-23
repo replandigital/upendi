@@ -249,3 +249,6 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue)!impor
   .ft-in{grid-template-columns:1fr}
   .ft-bot a{margin:0 16px 0 0}
 }
+
+/* readable text contrast */
+.partner{color:#5f6878!important;opacity:1}

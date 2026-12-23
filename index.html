@@ -13,7 +13,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <link rel="preload" as="image" fetchpriority="high" media="(max-width: 640px)" href="https://images.unsplash.com/photo-1604506522146-316c8bedd874?auto=format&fit=crop&w=800&q=60">
 <link rel="preload" as="image" fetchpriority="high" media="(min-width: 641px)" href="https://images.unsplash.com/photo-1604506522146-316c8bedd874?auto=format&fit=crop&w=1600&q=75">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261223">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -175,7 +175,7 @@
     <h2 class="ttl ttl-s">Our Trusted Partners</h2>
     <div class="p-box">
       <button class="p-nav" data-rail="-1" aria-label="Previous"><svg class="ic" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></button>
-      <div class="p-rail" id="pRail"></div>
+      <div class="p-rail" id="pRail" tabindex="0" role="group" aria-label="Featured projects"></div>
       <button class="p-nav" data-rail="1" aria-label="Next"><svg class="ic"><use href="#i-chev"/></svg></button>
     </div>
   </div>
@@ -220,15 +220,15 @@
       <p>Your trusted partner in logistics and supply chain solutions across Egypt and beyond.</p>
       <div class="soc"><a href="#" aria-label="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a><a href="#" aria-label="LinkedIn"><svg class="ic"><use href="#i-in"/></svg></a><a href="#" aria-label="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a></div>
     </div>
-    <div><h4>Quick Links</h4><a href="#">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#partners">Suppliers</a><a href="#contact">Contact Us</a></div>
-    <div><h4>Our Services</h4><a href="#services">Sea Freight</a><a href="#services">Air Freight</a><a href="#services">Land Transportation</a><a href="#services">Customs Clearance</a><a href="#services">Warehousing</a><a href="#services">Project Cargo</a></div>
-    <div class="ft-c"><h4>Contact Info</h4>
+    <div><h4 role="heading" aria-level="2">Quick Links</h4><a href="#">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#partners">Suppliers</a><a href="#contact">Contact Us</a></div>
+    <div><h4 role="heading" aria-level="2">Our Services</h4><a href="#services">Sea Freight</a><a href="#services">Air Freight</a><a href="#services">Land Transportation</a><a href="#services">Customs Clearance</a><a href="#services">Warehousing</a><a href="#services">Project Cargo</a></div>
+    <div class="ft-c"><h4 role="heading" aria-level="2">Contact Info</h4>
       <p><svg class="ic"><use href="#i-phone"/></svg>+20 123 456 7890</p>
       <p><svg class="ic"><use href="#i-mail"/></svg>info@upendilogistics.com</p>
       <p><svg class="ic"><use href="#i-pin"/></svg>Alexandria, Egypt</p>
       <p><svg class="ic"><use href="#i-clock"/></svg>Mon – Sat: 8:00 AM – 6:00 PM</p>
     </div>
-    <div><h4>Subscribe to Our Newsletter</h4><small class="ft-s">Get the latest news and updates.</small>
+    <div><h4 role="heading" aria-level="2">Subscribe to Our Newsletter</h4><small class="ft-s">Get the latest news and updates.</small>
       <form class="news" id="nForm" novalidate><input id="nEmail" type="email" placeholder="Your email address" aria-label="Email"><button aria-label="Subscribe"><svg class="ic"><use href="#i-arrow"/></svg></button></form>
       <small class="msg" id="nOut" role="status"></small>
     </div>
@@ -258,6 +258,7 @@
 </dialog>
 
 <button class="totop" id="totop" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=20261223"></script>
+<script>document.querySelectorAll('#drawer,#kzCart,#kzMenu').forEach(d=>{const f=()=>{d.inert=d.getAttribute('aria-hidden')==='true'};f();new MutationObserver(f).observe(d,{attributes:true,attributeFilter:['aria-hidden']})});</script>
 </body>
 </html>
