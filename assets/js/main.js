@@ -3,10 +3,10 @@
 document.documentElement.classList.add('js');
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const IMG = (id, w = 1600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const IMG = (id, w = 1600) => { const m = innerWidth <= 640; return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${m ? Math.min(w, 800) : Math.min(w, 1600)}&q=${m ? 60 : 75}`; };
 
 /* backgrounds + lazy images from Unsplash ids */
-$$('[data-img]').forEach(el => el.style.backgroundImage = `linear-gradient(90deg,rgba(6,24,52,.88) 0%,rgba(6,24,52,.55) 45%,rgba(6,24,52,.15) 100%),url(${IMG(el.dataset.img, 2200)})`);
+$$('[data-img]').forEach(el => { const paint = () => { el.style.backgroundImage = `linear-gradient(90deg,rgba(6,24,52,.88) 0%,rgba(6,24,52,.55) 45%,rgba(6,24,52,.15) 100%),url(${IMG(el.dataset.img, 2200)})`; }; if (!el.classList.contains('slide') || el.classList.contains('is-on')) paint(); else addEventListener('load', () => setTimeout(paint, 1500)); });
 $$('[data-bg]').forEach(el => el.style.setProperty('--bg', `url(${IMG(el.dataset.bg, 2000)})`));
 $$('img[data-src]').forEach(im => { im.src = IMG(im.dataset.src, +im.dataset.w || 900); im.loading = 'lazy'; });
 
