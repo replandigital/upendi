@@ -292,3 +292,4 @@ html,body{overflow-x:clip}
 
 /* phones: the ship stays in view between the text and the tracker */
 @media (max-width:560px){.hx{min-height:900px;background-position:center,9% center}.hx h1{font-size:clamp(54px,14.4vw,70px)}.hx p{margin:18px auto 22px}}
+@media (max-width:560px){.hx{background-size:auto,auto 120%;background-position:center,10% 100%}}
